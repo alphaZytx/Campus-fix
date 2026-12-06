@@ -1,0 +1,22 @@
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, ClipboardCheck, MapPin, ShieldCheck, Sparkles, Wrench } from "lucide-react";
+
+const roles = [
+  { icon: ClipboardCheck, title: "Students", text: "Report hostel and campus issues with enough context for a fast fix." },
+  { icon: ShieldCheck, title: "Administrators", text: "Review every complaint, set ownership, and keep work moving." },
+  { icon: Wrench, title: "Staff", text: "See your assigned work, share progress, and close the loop." },
+];
+
+export default function Home() {
+  return <main className="site-shell">
+    <nav className="nav container"><Link className="wordmark" href="/"><span className="wordmark-mark">C</span><span>CampusFix<small>NIT PATNA</small></span></Link><div className="nav-links"><a href="#how-it-works">How it works</a><a href="#roles">For your role</a><Link className="nav-login" href="/login">Sign in <ArrowRight size={15}/></Link></div></nav>
+    <section className="hero container">
+      <div className="hero-copy"><div className="kicker"><span/> CAMPUS CARE, WITHOUT THE RUNAROUND</div><h1>Fix what matters.<br/><em>Keep campus moving.</em></h1><p className="hero-lede">CampusFix gives students, administrators, and staff one clear place to turn everyday problems into visible progress.</p><div className="hero-actions"><Link className="button button-primary" href="/login">Get started <ArrowRight size={17}/></Link><a className="text-link" href="#how-it-works">See how it works <ArrowRight size={15}/></a></div><div className="trust-line"><ShieldCheck size={17}/> <span>Private, role-based access for the NIT Patna community</span></div></div>
+      <div className="hero-art"><div className="art-glow"/><div className="issue-card"><div className="issue-card-top"><span className="status-dot"/> LIVE ISSUE TRACKING <span className="issue-time">08:42 AM</span></div><div className="issue-title"><div className="issue-icon"><Wrench size={19}/></div><div><strong>Washroom tap leaking</strong><span>Rajendra Hostel · Room 214</span></div></div><div className="issue-progress"><div><span>Assigned to</span><strong>Rakesh Kumar</strong></div><span className="progress-badge">In progress</span></div><div className="progress-bar"><span/></div><div className="issue-footer"><span><CheckCircle2 size={15}/> Update shared 4 min ago</span><ArrowRight size={16}/></div></div><div className="floating-note note-one"><MapPin size={15}/><span>Clear location<br/><b>Faster response</b></span></div><div className="floating-note note-two"><Sparkles size={15}/><span>One workspace<br/><b>Every campus team</b></span></div></div>
+    </section>
+    <section className="marquee"><div className="container marquee-inner"><span>REPORT</span><i/> <span>ASSIGN</span><i/> <span>RESOLVE</span><i/> <span>BUILT FOR NIT PATNA</span></div></section>
+    <section id="how-it-works" className="section container"><div className="section-intro"><div className="kicker">A CLEARER WAY TO GET THINGS DONE</div><h2>From first report<br/>to final fix.</h2><p>No chasing the right person. No lost requests. CampusFix makes ownership and progress easy to see.</p></div><div className="steps"><div className="step"><b>01</b><div><h3>Students speak up</h3><p>Add the hostel, describe the problem, and attach a photo when it helps.</p></div></div><div className="step"><b>02</b><div><h3>Admins route the work</h3><p>Review the queue and assign each issue to the right staff member by email.</p></div></div><div className="step"><b>03</b><div><h3>Staff close the loop</h3><p>Update progress, mark work complete, and leave a resolution note.</p></div></div></div></section>
+    <section id="roles" className="roles-section"><div className="container"><div className="section-heading"><div className="kicker">ONE CAMPUS, THREE PERSPECTIVES</div><h2>Everyone knows<br/><em>what happens next.</em></h2></div><div className="role-grid">{roles.map(({icon: Icon,title,text})=><article className="role-card" key={title}><div className="role-icon"><Icon size={21}/></div><h3>{title}</h3><p>{text}</p><Link href="/login">Enter as {title.slice(0,-1).toLowerCase()} <ArrowRight size={15}/></Link></article>)}</div></div></section>
+    <footer className="footer container"><span className="wordmark"><span className="wordmark-mark">C</span><span>CampusFix<small>NIT PATNA</small></span></span><span>Better spaces. Better campus life.</span><Link href="/login">Open workspace <ArrowRight size={14}/></Link></footer>
+  </main>;
+}
